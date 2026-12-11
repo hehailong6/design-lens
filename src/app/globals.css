@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #f4f5f7;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f8f9fb;
+  --bg-hover: #eef0f4;
+  --border-subtle: #e4e7ec;
+  --border-strong: #d0d5dd;
+  --text-primary: #101828;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --canvas-bg-light: #f8f9fb;
+  --canvas-dot-light: #d6dae2;
+  --canvas-bg-dark: #14161a;
+  --canvas-dot-dark: #2a2f3a;
+}
+
+.dark {
+  --bg-app: #0f1115;
+  --bg-panel: #16181e;
+  --bg-elevated: #1c1f27;
+  --bg-hover: #232732;
+  --border-subtle: #262a35;
+  --border-strong: #353b4a;
+  --text-primary: #f2f4f8;
+  --text-secondary: #a1a9b8;
+  --text-muted: #6f7889;
+  --accent: #4c8dff;
+  --accent-soft: rgba(76, 141, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Figma / Storybook dotted canvas */
+.canvas-dots-dark {
+  background-color: var(--canvas-bg-dark);
+  background-image: radial-gradient(var(--canvas-dot-dark) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.canvas-dots-light {
+  background-color: var(--canvas-bg-light);
+  background-image: radial-gradient(var(--canvas-dot-light) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Glossary highlight underline */
+.glossary-term {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 140ms ease;
+}
+
+.glossary-term:hover {
+  background-color: var(--accent-soft);
+}
+
+/* Crisp scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 138, 156, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 138, 156, 0.45);
+}

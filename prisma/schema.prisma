@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PageBookmark {
+  id         String   @id @default(cuid())
+  url        String   @unique
+  title      String
+  systemSlug String   @default("")
+  systemName String   @default("")
+  category   String   @default("")
+  createdAt  DateTime @default(now())
+}
+
+model CustomDesignSystem {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  nameZh      String
+  vendor      String   @default("Custom")
+  category    String   @default("product") // os | enterprise | product | china | oss
+  tagline     String   @default("")
+  platform    String   @default("Web")
+  language    String   @default("en") // "en" | "zh"
+  websiteUrl  String
+  accentColor String   @default("#4C8DFF")
+  createdAt   DateTime @default(now())
+}
+
+model GlossaryTerm {
+  id          String   @id @default(cuid())
+  termEn      String   @unique
+  aliases     String   @default("")
+  termZh      String
+  category    String   @default("基础概念")
+  shortDefZh  String
+  detailZh    String
+  exampleZh   String   @default("")
+  keepEnglish Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
